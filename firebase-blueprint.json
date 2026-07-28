@@ -1,0 +1,40 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Profile",
+      "description": "User profiles storing account details and completed lab counts",
+      "properties": {
+        "email": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "completedLabsCount": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["email", "name"]
+    },
+    "observations": {
+      "title": "Observation",
+      "description": "Recorded data points during 3D experiments",
+      "properties": {
+        "userId": { "type": "string" },
+        "experimentId": { "type": "string" },
+        "data": { "type": "object" },
+        "notes": { "type": "string" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["userId", "experimentId"]
+    },
+    "quiz_results": {
+      "title": "Quiz Result",
+      "description": "Completed quiz results and scores",
+      "properties": {
+        "userId": { "type": "string" },
+        "experimentId": { "type": "string" },
+        "score": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "completedAt": { "type": "string" }
+      },
+      "required": ["userId", "experimentId", "score"]
+    }
+  }
+}

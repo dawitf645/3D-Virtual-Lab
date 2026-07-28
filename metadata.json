@@ -1,0 +1,6 @@
+{
+  "name": "3D Virtual Lab",
+  "description": "Modern 3D Virtual Science Laboratory for Physics, Chemistry, and Biology experiments with multi-language support (English, Amharic, Afaan Oromoo).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
