@@ -61,6 +61,31 @@ export default function App() {
     return typeof window !== 'undefined' ? window.innerWidth < 1024 : true;
   });
 
+  // Theme Mode State (Dark/Night vs Light)
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('app-theme') as 'dark' | 'light';
+      if (saved) return saved;
+    }
+    return 'dark';
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'light') {
+      root.classList.add('light-mode');
+      root.classList.remove('dark-mode');
+    } else {
+      root.classList.add('dark-mode');
+      root.classList.remove('light-mode');
+    }
+    localStorage.setItem('app-theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  };
+
   // 3D Viewport Controls
   const [wireframe, setWireframe] = useState<boolean>(false);
   const [autoRotate, setAutoRotate] = useState<boolean>(false);
@@ -280,6 +305,8 @@ export default function App() {
         isChatbotOpen={isChatbotOpen}
         isCollapsed={isSidebarCollapsed}
         onToggleCollapse={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
 
       {/* RIGHT MAIN VIEWPORT: Dedicated strictly to interactive 3D Experiment Stage */}
@@ -299,6 +326,8 @@ export default function App() {
           onOpenUploader={() => {}}
           onToggleSidebar={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
           isSidebarCollapsed={isSidebarCollapsed}
+          theme={theme}
+          onToggleTheme={toggleTheme}
         />
 
         {/* Full 3D Stage & Control Panel Area */}

@@ -44,6 +44,9 @@ export const translations: Record<Language, Record<string, string>> = {
     autoRotate: 'Auto Rotate',
     fullscreen: 'Fullscreen',
     uploadGLTF: 'Load GLTF/GLB Model',
+    themeToggle: 'Theme Mode',
+    nightMode: 'Night Mode',
+    lightMode: 'Light Mode',
 
     // Physics Experiments
     circuitTitle: "Ohm's Law & Circuit Lab",
@@ -272,6 +275,9 @@ export const translations: Record<Language, Record<string, string>> = {
     autoRotate: 'ራሱ እንዲሽከረከር አድርግ',
     fullscreen: 'በሙሉ ስክሪን አሳይ',
     uploadGLTF: 'የራስዎን GLTF/GLB 3D ሞዴል ያስገቡ',
+    themeToggle: 'የገጽታ ሁነታ',
+    nightMode: 'የማታ ሁነታ',
+    lightMode: 'የቀን ሁነታ',
     standbyTitle: 'የመጠባበቂያ መድረክ (Standby)',
     standbyDesc: 'ለአዳዲስ ሙከራዎች ዝግጁ ነው። እባክዎ ሙከራ ይምረጡ ወይም ያስገቡ።',
 
@@ -452,6 +458,9 @@ export const translations: Record<Language, Record<string, string>> = {
     autoRotate: 'Ofiin Naanna\'i',
     fullscreen: 'Agarsiisa Guutuu',
     uploadGLTF: 'Moodeela 3D GLTF/GLB Galchi',
+    themeToggle: 'Mula\'a Haalaa',
+    nightMode: 'Akkaataa Halkan',
+    lightMode: 'Akkaataa Guyyaa',
     standbyTitle: 'Bakka Eegumsaa (Standby)',
     standbyDesc: 'Yaaliiwwan haaraaf qophaa\'ee jira. Maaloo yaalii filadhaa ykn dabalaa.',
 

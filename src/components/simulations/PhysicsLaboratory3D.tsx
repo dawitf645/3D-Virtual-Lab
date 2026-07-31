@@ -43,12 +43,14 @@ export const PhysicsLaboratory3D: React.FC<Props> = ({
     if (!containerRef.current) return;
 
     // 1. Scene Setup
+    const isLightMode = document.documentElement.classList.contains('light-mode');
+    const bgColor = isLightMode ? 0xf1f5f9 : 0x020408;
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x020408);
+    scene.background = new THREE.Color(bgColor);
     sceneRef.current = scene;
 
     // Fog for depth
-    scene.fog = new THREE.FogExp2(0x020408, 0.015);
+    scene.fog = new THREE.FogExp2(bgColor, isLightMode ? 0.012 : 0.015);
 
     // 2. Camera Setup
     const width = containerRef.current.clientWidth || 800;

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Atom, BookOpen, ChevronDown, Dna, FileCode, Globe, LogIn, LogOut, Menu, Sparkles, User, Zap } from 'lucide-react';
+import { Atom, BookOpen, ChevronDown, Dna, FileCode, Globe, LogIn, LogOut, Menu, Moon, Sparkles, Sun, User, Zap } from 'lucide-react';
 import { Language, SubjectCategory, UserProfile } from '../types';
 import { translations } from '../i18n/translations';
 
@@ -15,6 +15,8 @@ interface Props {
   onOpenUploader: () => void;
   onToggleSidebar?: () => void;
   isSidebarCollapsed?: boolean;
+  theme?: 'dark' | 'light';
+  onToggleTheme?: () => void;
 }
 
 export const Header: React.FC<Props> = ({
@@ -29,6 +31,8 @@ export const Header: React.FC<Props> = ({
   onOpenUploader,
   onToggleSidebar,
   isSidebarCollapsed,
+  theme = 'dark',
+  onToggleTheme,
 }) => {
   const t = translations[currentLang];
   const [isLangOpen, setIsLangOpen] = useState(false);
@@ -82,6 +86,31 @@ export const Header: React.FC<Props> = ({
 
         {/* Right Actions */}
         <div className="flex items-center gap-2.5">
+          {/* Day / Night Theme Mode Toggle */}
+          {onToggleTheme && (
+            <button
+              onClick={onToggleTheme}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold transition-all shadow-md backdrop-blur-md ${
+                theme === 'light'
+                  ? 'bg-amber-500/10 border-amber-500/40 text-amber-600 hover:bg-amber-500/20'
+                  : 'bg-indigo-950/40 border-indigo-500/40 text-indigo-300 hover:bg-indigo-900/40'
+              }`}
+              title={theme === 'light' ? t.lightMode : t.nightMode}
+            >
+              {theme === 'light' ? (
+                <>
+                  <Sun className="w-3.5 h-3.5 text-amber-500 animate-spin-slow" />
+                  <span className="hidden sm:inline">{t.lightMode}</span>
+                </>
+              ) : (
+                <>
+                  <Moon className="w-3.5 h-3.5 text-indigo-400" />
+                  <span className="hidden sm:inline">{t.nightMode}</span>
+                </>
+              )}
+            </button>
+          )}
+
           <button
             onClick={onOpenQuiz}
             className="flex items-center gap-1.5 bg-gradient-to-r from-violet-600/80 to-indigo-600/80 hover:from-violet-500 hover:to-indigo-500 text-white text-xs font-semibold px-3 py-1.5 rounded-lg border border-white/10 shadow-lg shadow-violet-900/30 transition-all backdrop-blur-md"

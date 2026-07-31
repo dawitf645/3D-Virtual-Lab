@@ -11,6 +11,7 @@ import {
   FileCode,
   Flame,
   Globe,
+  Moon,
   PanelLeftClose,
   PanelLeftOpen,
   Search,
@@ -38,6 +39,8 @@ interface Props {
   isChatbotOpen?: boolean;
   isCollapsed: boolean;
   onToggleCollapse: () => void;
+  theme?: 'dark' | 'light';
+  onToggleTheme?: () => void;
 }
 
 export const SidebarNavigation: React.FC<Props> = ({
@@ -55,6 +58,8 @@ export const SidebarNavigation: React.FC<Props> = ({
   isChatbotOpen,
   isCollapsed,
   onToggleCollapse,
+  theme = 'dark',
+  onToggleTheme,
 }) => {
   const t = translations[currentLang];
   const [searchTerm, setSearchTerm] = useState('');
@@ -354,15 +359,39 @@ export const SidebarNavigation: React.FC<Props> = ({
         </button>
 
         {/* Quick Tools Buttons Row */}
-        <div className="grid grid-cols-1 gap-1.5">
+        <div className="grid grid-cols-2 gap-1.5">
           <button
             onClick={onOpenQuiz}
-            className="flex items-center justify-center gap-2 p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition-all text-xs font-semibold"
+            className="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition-all text-xs font-semibold"
             title={t.quizMode}
           >
             <Sparkles className="w-4 h-4 text-amber-400" />
             <span>Lab Quiz</span>
           </button>
+
+          {onToggleTheme && (
+            <button
+              onClick={onToggleTheme}
+              className={`flex items-center justify-center gap-1.5 p-2.5 rounded-xl border transition-all text-xs font-semibold ${
+                theme === 'light'
+                  ? 'bg-amber-500/10 border-amber-500/40 text-amber-600 hover:bg-amber-500/20'
+                  : 'bg-indigo-950/40 border-indigo-500/40 text-indigo-300 hover:bg-indigo-900/40'
+              }`}
+              title={theme === 'light' ? t.lightMode : t.nightMode}
+            >
+              {theme === 'light' ? (
+                <>
+                  <Sun className="w-4 h-4 text-amber-500 animate-spin-slow" />
+                  <span>{t.lightMode}</span>
+                </>
+              ) : (
+                <>
+                  <Moon className="w-4 h-4 text-indigo-400" />
+                  <span>{t.nightMode}</span>
+                </>
+              )}
+            </button>
+          )}
         </div>
 
         {/* User Account Settings Row */}
